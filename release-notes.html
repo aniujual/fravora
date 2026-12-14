@@ -9,7 +9,47 @@ active_nav: "release-notes"
 <main>
   <div style="text-align: center; margin-bottom: 4rem;">
     <h1 style="font-family:'Syne'; font-size: clamp(2rem, 6vw, 3.2rem); margin-bottom: 1rem;">Release Notes</h1>
-    <p class="lead" style="max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 1.1rem; line-height: 1.7;">Recent updates, feature additions, and bug fixes published from the app changelog. Version 1.1.3 is prepared for release; app store availability is pending.</p>
+    <p class="lead" style="max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 1.1rem; line-height: 1.7;">Recent updates, feature additions, and bug fixes published from the app changelog. Latest version: 1.1.5.</p>
+  </div>
+
+  <div class="release-card">
+    <div class="release-head">
+      <h2>Version 1.1.5</h2>
+      <div class="build-tag">vc10061</div>
+    </div>
+    <div class="release-grid">
+      <div class="release-block fixes">
+        <h3>Bug Fixes</h3>
+        <ul>
+          <li>Fixed Amazon Appstore PRO purchases failing on Fire TV when the minified SDK resource registry could not initialize.</li>
+          <li>Fixed Android TV and Fire TV D-pad input changing slideshow photos behind the Weather Forecast overlay and prevented Back from dismissing the forecast.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="release-card">
+    <div class="release-head">
+      <h2>Version 1.1.4</h2>
+      <div class="build-tag">vc10058</div>
+    </div>
+    <div class="release-grid">
+      <div class="release-block features">
+        <h3>Features</h3>
+        <ul>
+          <li>Automatically launches the folder or album picker right after adding a cloud connection (Immich, OneDrive, Dropbox) in Settings.</li>
+        </ul>
+      </div>
+      <div class="release-block fixes">
+        <h3>Bug Fixes</h3>
+        <ul>
+          <li>Removed legacy <code>ACCESS_FINE_LOCATION</code> permission and updated the weather feature to exclusively use <code>ACCESS_COARSE_LOCATION</code> to improve battery life and comply with upcoming Play Store policies.</li>
+          <li>Fixed a bug where the app's name ("Fravora Audio") was incorrectly appended to the "Now Playing" overlay and system media notification when playing a radio station.</li>
+          <li>Fixed the App Language setting in Appearance settings to only appear when the device is set to a non-English language that has translated resources available in the app, preventing confusion on devices where localized translations are not yet provided.</li>
+          <li>Fixed an issue where navigating away from Sources or closing Settings would cancel Google Photos downloads in progress, leading to premature stale-pruning, "selected folders are empty" messages, and black screens in the slideshow.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
   <div class="release-card">
@@ -17,7 +57,6 @@ active_nav: "release-notes"
       <h2>Version 1.1.3</h2>
       <div class="build-tag">vc10055</div>
     </div>
-    <p>Store availability pending.</p>
     <div class="release-grid">
       <div class="release-block features">
         <h3>Features</h3>
