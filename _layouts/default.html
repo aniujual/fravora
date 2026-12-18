@@ -11,12 +11,21 @@
   <meta name="robots" content="{{ page.robots }}" />
   {% endif %}
   {% assign canonical_path = page.url | replace: 'index.html', '' | replace: '//', '/' %}
-  <link rel="canonical" href="{{ site.url }}{{ canonical_path }}" />
+  {% assign canonical_url = site.url | append: canonical_path %}
+  {% assign social_image = page.og_image | default: 'images/screen_frame_autumn.webp' %}
+  {% assign social_image_path = social_image | prepend: '/' | replace: '//', '/' %}
+  <link rel="canonical" href="{{ canonical_url }}" />
 
-  {% if page.og_image %}
-  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/{{ page.og_image | remove_first: '/' }}" />
-  <meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}/{{ page.og_image | remove_first: '/' }}" />
-  {% endif %}
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}" />
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <meta property="og:type" content="{% if page.layout == 'blog-post' %}article{% else %}website{% endif %}" />
+  <meta property="og:site_name" content="Fravora" />
+  <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}{{ social_image_path | escape }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}" />
+  <meta name="twitter:description" content="{{ page.description | default: site.description | escape }}" />
+  <meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}{{ social_image_path | escape }}" />
 
   <link rel="icon" type="image/png" href="{{ site.baseurl }}/images/fravora.png" />
   <link rel="stylesheet" href="{{ site.baseurl }}/css/fonts.css?v={{ asset_version }}" />
